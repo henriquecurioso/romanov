@@ -58,7 +58,7 @@
         }
         .progress-fill {
             height: 100%;
-            width: 67%; /* Simulação de progresso */
+            width: 67%; 
             background: linear-gradient(90deg, #bc0000, #ff0000);
             box-shadow: 0 0 15px #ff0000;
             transition: width 1s ease-in-out;
@@ -108,7 +108,6 @@
                 Não vendemos apenas cartões. Entregamos o <span class="text-white font-bold">poder de compra</span>. Info CC Full Dados, taxas de aprovação absurdas e a exclusividade que só a ROMANOV oferece.
             </p>
 
-            <!-- EVENTO DE DONATE -->
             <div class="max-w-xl mx-auto p-8 border-imperial bg-black/60 rounded-lg shadow-imperial space-y-6 relative overflow-hidden">
                 <div class="absolute top-0 right-0 p-2 bg-red-600 text-white text-[10px] font-bold uppercase">Evento Ativo</div>
                 <h3 class="font-display text-2xl text-white">EVENTO: <span class="text-red-600">DONATE DE INFO</span></h3>
@@ -243,7 +242,7 @@
             setTimeout(() => {
                 notification.style.opacity = '0';
                 notification.style.transition = 'opacity 0.5s ease';
-                setTimeout(() => notification.remove(), 500);
+                setTimeout(() => notification.remove(), 5000);
             }, 5000);
         }
 
