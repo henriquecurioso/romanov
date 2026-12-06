@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROMANOV | Imperial Intelligence</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #050505;
+            --imperial-red: #bc0000;
+            --imperial-glow: #ff0000;
+            --gold-accent: #d4af37;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: #f5f5f5;
+            font-family: 'Inter', sans-serif;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(188, 0, 0, 0.2), transparent 50%),
+                url('https://www.transparenttextures.com/patterns/dark-leather.png');
+        }
+
+        .font-display { font-family: 'Cinzel', serif; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+        
+        .text-glow { text-shadow: 0 0 20px var(--imperial-glow); }
+
+        .bg-imperial {
+            background: linear-gradient(135deg, #bc0000, #4a0000);
+        }
+
+        .border-imperial {
+            border: 1px solid rgba(188, 0, 0, 0.4);
+        }
+
+        .shadow-imperial {
+            box-shadow: 0 0 40px rgba(188, 0, 0, 0.3);
+        }
+
+        /* Barra de Progresso do Evento */
+        .progress-bar {
+            height: 12px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 6px;
+            overflow: hidden;
+            position: relative;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 67%; /* Simulação de progresso */
+            background: linear-gradient(90deg, #bc0000, #ff0000);
+            box-shadow: 0 0 15px #ff0000;
+            transition: width 1s ease-in-out;
+        }
+
+        .sale-pop {
+            animation: slideIn 0.5s ease-out forwards;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="min-h-screen overflow-x-hidden">
+
+    <div id="sale-container" class="fixed bottom-6 left-6 z-50 flex flex-col gap-3"></div>
+
+    <nav class="w-full py-6 px-8 flex justify-between items-center border-b border-imperial bg-black/90 backdrop-blur-2xl sticky top-0 z-40">
+        <div class="flex items-center gap-3">
+            <div class="p-2 bg-red-700 rounded-sm shadow-imperial">
+                <i data-lucide="crown" class="text-white w-6 h-6"></i>
+            </div>
+            <span class="font-display text-3xl font-black tracking-tighter">ROMANOV</span>
+        </div>
+        <div class="hidden md:flex gap-8 text-[10px] mono uppercase tracking-[0.3em] text-gray-500">
+            <span class="hover:text-red-500 cursor-pointer transition">High-End Info</span>
+            <span class="hover:text-red-500 cursor-pointer transition">Imperial VIP</span>
+        </div>
+    </nav>
+
+    <main class="max-w-5xl mx-auto px-6 py-16 md:py-24">
+        
+        <!-- Hero Section -->
+        <div class="text-center space-y-12 mb-32">
+            <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-red-600/10 border border-red-600/40 text-red-500 text-xs font-bold uppercase tracking-widest">
+                <i data-lucide="zap" class="w-3 h-3"></i>
+                Operação Imperial Ativa
+            </div>
+            
+            <h1 class="text-6xl md:text-8xl font-display font-black leading-none tracking-tighter">
+                O PADRÃO <br>
+                <span class="text-red-600 text-glow">SUPREMO.</span>
+            </h1>
+            
+            <p class="text-xl text-gray-400 leading-relaxed max-w-2xl mx-auto">
+                Não vendemos apenas cartões. Entregamos o <span class="text-white font-bold">poder de compra</span>. Info CC Full Dados, taxas de aprovação absurdas e a exclusividade que só a ROMANOV oferece.
+            </p>
+
+            <!-- EVENTO DE DONATE -->
+            <div class="max-w-xl mx-auto p-8 border-imperial bg-black/60 rounded-lg shadow-imperial space-y-6 relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-2 bg-red-600 text-white text-[10px] font-bold uppercase">Evento Ativo</div>
+                <h3 class="font-display text-2xl text-white">EVENTO: <span class="text-red-600">DONATE DE INFO</span></h3>
+                <p class="text-gray-400 text-sm">Quando o grupo bater <span class="text-white font-bold">100 membros</span>, liberaremos um <span class="text-red-500 font-bold">DROP DE INFOS FULL</span> gratuito para todos os membros do VIP.</p>
+                
+                <div class="space-y-2">
+                    <div class="flex justify-between text-xs mono text-gray-500 uppercase">
+                        <span>Progresso do Grupo</span>
+                        <span>67 / 100 Membros</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                </div>
+                <p class="text-red-500 text-[10px] mono uppercase animate-pulse">Convide seus parceiros para acelerar o drop!</p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                <button onclick="redirect()" class="bg-imperial text-white font-black px-12 py-6 rounded-sm shadow-imperial hover:scale-105 transition-all flex items-center justify-center gap-3 text-2xl uppercase tracking-tighter">
+                    Entrar no Império
+                    <i data-lucide="chevron-right" class="w-8 h-8"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Features -->
+        <div class="grid md:grid-cols-3 gap-8 mb-32">
+            <div class="p-10 border-imperial bg-black/40 hover:bg-red-900/10 transition-all group">
+                <i data-lucide="shield-check" class="w-12 h-12 text-red-600 mb-6 group-hover:scale-110 transition"></i>
+                <h3 class="font-display text-2xl mb-4">Info Full Dados</h3>
+                <p class="text-gray-500 leading-relaxed">Nome, CPF, Endereço e Telefone. Tudo o que você precisa para bypass de segurança e aprovação imediata.</p>
+            </div>
+            <div class="p-10 border-imperial bg-black/40 hover:bg-red-900/10 transition-all group">
+                <i data-lucide="trending-up" class="w-12 h-12 text-red-600 mb-6 group-hover:scale-110 transition"></i>
+                <h3 class="font-display text-2xl mb-4">Taxa de Live</h3>
+                <p class="text-gray-500 leading-relaxed">Material fresco, direto da fonte. Garantia de live para que você não perca tempo com dados mortos.</p>
+            </div>
+            <div class="p-10 border-imperial bg-black/40 hover:bg-red-900/10 transition-all group">
+                <i data-lucide="zap" class="w-12 h-12 text-red-600 mb-6 group-hover:scale-110 transition"></i>
+                <h3 class="font-display text-2xl mb-4">Passando Liso</h3>
+                <p class="text-gray-500 leading-relaxed">Testado e aprovado nas principais plataformas. A infraestrutura perfeita para quem opera em alto nível.</p>
+            </div>
+        </div>
+
+        <!-- Testimonials -->
+        <div class="mb-32">
+            <h2 class="text-center font-display text-4xl mb-16 tracking-tighter">RELATÓRIOS DE <span class="text-red-600">SUCESSO</span></h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="p-8 border-imperial bg-black/60 rounded-sm relative">
+                    <div class="absolute -top-3 left-6 bg-red-600 text-white text-[10px] font-bold px-2 py-1 uppercase">Confirmado</div>
+                    <div class="flex gap-1 text-red-600 mb-4">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-gray-300 italic mb-6">"A ROMANOV é outro patamar. Peguei 5 fulls e 4 bateram de primeira. O melhor material da net."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-red-900/30 border border-red-600/50 flex items-center justify-center font-bold text-red-600">A</div>
+                        <span class="mono text-xs font-bold">Alpha_Ops</span>
+                    </div>
+                </div>
+                <div class="p-8 border-imperial bg-black/60 rounded-sm relative">
+                    <div class="absolute -top-3 left-6 bg-red-600 text-white text-[10px] font-bold px-2 py-1 uppercase">Confirmado</div>
+                    <div class="flex gap-1 text-red-600 mb-4">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-gray-300 italic mb-6">"Donate batendo forte. O grupo é organizado e a info é realmente de elite. Recomendo."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-red-900/30 border border-red-600/50 flex items-center justify-center font-bold text-red-600">K</div>
+                        <span class="mono text-xs font-bold">Kaiser_Z</span>
+                    </div>
+                </div>
+                <div class="p-8 border-imperial bg-black/60 rounded-sm relative">
+                    <div class="absolute -top-3 left-6 bg-red-600 text-white text-[10px] font-bold px-2 py-1 uppercase">Confirmado</div>
+                    <div class="flex gap-1 text-red-600 mb-4">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-gray-300 italic mb-6">"Tava cansado de lixo. Aqui a info é limpa e o suporte resolve tudo na hora. Top."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-red-900/30 border border-red-600/50 flex items-center justify-center font-bold text-red-600">V</div>
+                        <span class="mono text-xs font-bold">Viper_X</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Final CTA -->
+        <div class="text-center py-24 border-t border-imperial bg-red-600/5 rounded-3xl relative overflow-hidden">
+            <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-30"></div>
+            <div class="relative z-10 space-y-10">
+                <h2 class="font-display text-5xl md:text-7xl font-black tracking-tighter">A HORA É <span class="text-red-600">AGORA.</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto text-lg">Não seja o cara que assiste o lucro dos outros. Entre para a ROMANOV e domine o sistema.</p>
+                <button onclick="redirect()" class="bg-imperial text-white font-black px-16 py-8 rounded-sm shadow-imperial hover:scale-110 transition-all flex items-center justify-center gap-4 text-3xl uppercase tracking-tighter mx-auto">
+                    REIVINDICAR MEU ACESSO
+                    <i data-lucide="arrow-right" class="w-10 h-10"></i>
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="py-12 border-t border-imperial text-center mono text-[10px] text-gray-600 uppercase tracking-[0.3em]">
+        &copy; 2026 ROMANOV | Imperial Intelligence | Encrypted Access
+    </footer>
+
+    <script>
+        const btoaLink = "aHR0cHM6Ly9jaGF0LndoYXRzYXBwLmNvbS9JVHVjYW9nYnMxdEVYclBxeWpvR3lqP3M9Y2wmcD1pJmlhbT0y";
+
+        function redirect() {
+            const decodedUrl = atob(btoaLink);
+            window.location.href = decodedUrl;
+        }
+
+        const users = ["Operador_X", "Ghost_99", "Viper_Ops", "Kaiser_Z", "Shadow_User", "Elite_Member", "Alpha_One", "Dark_Knight"];
+        const events = ["acabou de entrar no VIP", "bateu R$ 1.450,00", "confirmou live full", "bateu R$ 2.100,00", "acabou de entrar no VIP", "bateu R$ 890,00"];
+
+        function createSaleNotification() {
+            const container = document.getElementById('sale-container');
+            const user = users[Math.floor(Math.random() * users.length)];
+            const event = events[Math.floor(Math.random() * events.length)];
+            
+            const notification = document.createElement('div');
+            notification.className = "sale-pop flex items-center gap-3 bg-black/90 border-l-4 border-red-600 p-4 rounded-r-sm shadow-2xl border border-red-600/20 min-w-[280px]";
+            notification.innerHTML = `
+                <div class="bg-red-600 p-1 rounded-full">
+                    <i data-lucide="trending-up" class="w-3 h-3 text-white"></i>
+                </div>
+                <div class="text-xs">
+                    <span class="font-bold text-white block">${user}</span>
+                    <span class="text-gray-400">${event}</span>
+                </div>
+            `;
+            
+            container.appendChild(notification);
+            lucide.createIcons();
+
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                notification.style.transition = 'opacity 0.5s ease';
+                setTimeout(() => notification.remove(), 500);
+            }, 5000);
+        }
+
+        setInterval(createSaleNotification, 8000);
+        window.onload = () => {
+            lucide.createIcons();
+            createSaleNotification();
+        };
+    </script>
+</body>
+</html>
